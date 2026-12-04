@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmoothSwap — Ticket Resale & Social Invites Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF7F2;
+      color: #1E1B4B;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .ticket-stub {
+      position: relative;
+      background: #FFFFFF;
+      border: 2px dashed #C7D2FE;
+      border-radius: 1.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ticket-stub:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -8px rgba(79, 70, 229, 0.16);
+    }
+    .ticket-stub::before,
+    .ticket-stub::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      background-color: #FAF7F2;
+      border-radius: 9999px;
+      transform: translateY(-50%);
+      border: 2px solid #E0E7FF;
+    }
+    .ticket-stub::before {
+      left: -12px;
+    }
+    .ticket-stub::after {
+      right: -12px;
+    }
+    .bg-hero-glow {
+      background: radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.14), transparent 45%),
+                  radial-gradient(circle at 85% 30%, rgba(244, 63, 94, 0.12), transparent 45%),
+                  radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.12), transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-hero-glow min-h-screen">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF7F2]/90 border-b border-indigo-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-purple-600 to-rose-500 flex items-center justify-center text-white shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-xl font-bold tracking-tight text-indigo-950">SmoothSwap</span>
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-rose-500">by Team Smooth</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-indigo-900/80">
+        <a href="#marketplace" onclick="switchHub('tickets')" class="hover:text-indigo-600 transition">🎟️ Resell Tickets</a>
+        <a href="#marketplace" onclick="switchHub('invites')" class="hover:text-rose-500 transition">🥳 Friend Invites</a>
+        <a href="#how-it-works" class="hover:text-indigo-600 transition">⚡ How It Works</a>
+        <a href="#team" class="hover:text-indigo-600 transition">👥 Team Smooth</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openPostModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-sm font-bold shadow-md shadow-indigo-200 transition cursor-pointer">
+          + Post / Sell
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-10">
+    <div class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold">
+          <span>⚡ 5%–10% Off Verified Passes</span>
+          <span>•</span>
+          <span>Zero Scalping</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold text-indigo-950 leading-[1.12]">
+          Resell Unused Tickets. <br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-500">
+            Invite Random Friends.
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+          Stuck with a last-minute cinema hall, train, or club ticket? Sell it in seconds at <strong class="text-indigo-900">5%–10% less</strong>. Hosting a party, birthday, or road trip? Open up invites and meet awesome new people nearby.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="switchHub('tickets'); document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-200 transition cursor-pointer">
+            🎟️ Browse 5%–10% Off Tickets
+          </button>
+          <button onclick="switchHub('invites'); document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-600 border-2 border-rose-200 font-bold text-sm transition cursor-pointer">
+            🥳 Find Party & Trip Invites
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 max-w-md">
+          <div class="bg-white/80 rounded-2xl p-3 border border-indigo-100">
+            <div class="font-display text-xl font-bold text-indigo-700">5%–10%</div>
+            <div class="text-xs text-slate-500 font-medium">Guaranteed Buyer Cut</div>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-3 border border-rose-100">
+            <div class="font-display text-xl font-bold text-rose-600">Instant</div>
+            <div class="text-xs text-slate-500 font-medium">QR & PNR Transfers</div>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-3 border border-amber-100">
+            <div class="font-display text-xl font-bold text-amber-600">100%</div>
+            <div class="text-xs text-slate-500 font-medium">Verified Squads</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Preview Cards -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="ticket-stub p-5 shadow-md">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold">🎬 CINEMA PASS • 10% OFF</span>
+            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Verified QR ⚡</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-indigo-950">IMAX Weekend Premiere (2 Seats)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Tonight • 8:30 PM • Row G, Seats 11–12</p>
+          <div class="mt-4 pt-3 border-t border-dashed border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs line-through text-slate-400">₹800</span>
+              <span class="font-display text-xl font-bold text-indigo-700 ml-1.5">₹720</span>
+            </div>
+            <button onclick="openTicketModal('IMAX Weekend Premiere (2 Seats)', '₹720', '10% OFF')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition cursor-pointer">
+              Grab Pass ⚡
+            </button>
+          </div>
+        </div>
+
+        <div class="ticket-stub p-5 shadow-md border-rose-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">🎂 BIRTHDAY + CLUB NIGHT</span>
+            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">+3 Spots Open 🙌</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-indigo-950">Rooftop Birthday Bash & DJ Night</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Hosted by Pragya & Friends • 9:00 PM Tonight</p>
+          <div class="mt-4 pt-3 border-t border-dashed border-slate-200 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-600">Split bill / Free entry pass</span>
+            <button onclick="switchHub('invites'); document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-bold hover:bg-rose-600 transition cursor-pointer">
+              Join Squad 👋
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual-Hub Explorer -->
+  <section id="marketplace" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-indigo-100">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950">Live Marketplace & Hangout Hub</h2>
+          <p class="text-sm text-slate-500 mt-1">Switch between fair-priced 5%–10% off ticket swaps and open social invites.</p>
+        </div>
+
+        <!-- Hub Toggle -->
+        <div class="inline-flex p-1.5 rounded-2xl bg-indigo-50 border border-indigo-100 self-start">
+          <button id="tab-tickets" onclick="switchHub('tickets')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow transition cursor-pointer">
+            🎟️ Ticket Resale (5%–10% Less)
+          </button>
+          <button id="tab-invites" onclick="switchHub('invites')" class="px-5 py-2.5 rounded-xl text-sm font-bold text-indigo-900 hover:text-indigo-600 transition cursor-pointer">
+            🥳 Friend Invites
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filter-bar" class="flex flex-wrap items-center justify-between gap-3 py-5">
+        <div id="category-pills" class="flex flex-wrap gap-2"></div>
+        <button onclick="openPostModal()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 underline cursor-pointer">
+          + List your ticket or host a plan
+        </button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="cards-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-2"></div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-rose-500">Zero FOMO • Zero Scalping</span>
+      <h2 class="font-display text-3xl font-bold text-indigo-950 mt-1">How SmoothSwap Works</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-3xl p-6 border border-indigo-100 shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl mb-4">🎟️</div>
+        <h3 class="font-display text-xl font-bold text-indigo-950">1. List at 5%–10% Off</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          Upload your cinema, train, or club ticket. Our smart pricing lock caps resale at 5%–10% below face value so sellers recover cash fast and buyers always win.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border border-rose-100 shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">🥳</div>
+        <h3 class="font-display text-xl font-bold text-indigo-950">2. Invite Random Friends</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          Going solo to a concert, celebrating a birthday, or planning a weekend trip? Post an open invite with seat count and vibe tags to build your squad.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border border-amber-100 shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">⚡</div>
+        <h3 class="font-display text-xl font-bold text-indigo-950">3. Instant Safe Handoff</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          Escrow-protected QR code delivery and verified profiles ensure every ticket transfer and group meetup stays smooth, safe, and stress-free.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Smooth Section -->
+  <section id="team" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 pb-16">
+    <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-indigo-900 rounded-3xl p-8 sm:p-10 text-white shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/15">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider">Creators & Builders</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Team Smooth</h2>
+          <p class="text-indigo-200 text-sm mt-1 max-w-xl">
+            Never waste a ticket. Never party alone. Built to make ticket resales fair and spontaneous hangouts effortless.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 bg-white/10 px-4 py-3 rounded-2xl border border-white/15">
+          <span class="text-2xl">🎟️🤝🥳</span>
+          <div class="text-xs">
+            <div class="font-bold text-white">Ticket Swap & Social Hub</div>
+            <div class="text-indigo-200">5%–10% Fair Resale + Open Invites</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center font-display font-bold text-lg mb-3">HA</div>
+          <div class="font-display font-bold text-lg">Harsh Agrawal</div>
+          <div class="text-xs text-indigo-200 mt-0.5">Team Smooth • Co-Creator</div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-rose-500 flex items-center justify-center font-display font-bold text-lg mb-3">PR</div>
+          <div class="font-display font-bold text-lg">Pragya Raghuwanshi</div>
+          <div class="text-xs text-indigo-200 mt-0.5">Team Smooth • Co-Creator</div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center font-display font-bold text-lg mb-3">HS</div>
+          <div class="font-display font-bold text-lg">Himanshu Sharma</div>
+          <div class="text-xs text-indigo-200 mt-0.5">Team Smooth • Co-Creator</div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center font-display font-bold text-lg mb-3">YA</div>
+          <div class="font-display font-bold text-lg">Yusuf Ansari</div>
+          <div class="text-xs text-indigo-200 mt-0.5">Team Smooth • Co-Creator</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Post / Sell Modal -->
+  <div id="post-modal" class="fixed inset-0 z-50 hidden bg-indigo-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-indigo-100">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-display text-xl font-bold text-indigo-950">Post a Ticket or Invite</h3>
+        <button onclick="closePostModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex gap-2 my-4">
+        <button id="post-type-ticket" onclick="setPostType('ticket')" class="flex-1 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">
+          🎟️ Resell Ticket (5–10% Off)
+        </button>
+        <button id="post-type-invite" onclick="setPostType('invite')" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+          🥳 Invite Friends
+        </button>
+      </div>
+
+      <form onsubmit="handlePostSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+          <select id="post-category" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+            <option value="Cinema">🎬 Cinema Hall Ticket</option>
+            <option value="Train">🚆 Train & Travel Pass</option>
+            <option value="Club">🪩 Club & Event Entry</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Title</label>
+          <input id="post-title" type="text" required placeholder="e.g., Pushpa 2 IMAX Ticket or Weekend Pachmarhi Trip" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Date, Time & Details</label>
+          <input id="post-meta" type="text" required placeholder="e.g., Tomorrow • 7:15 PM • PVR Aura Mall" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div id="ticket-price-fields" class="space-y-3 bg-indigo-50/70 p-3.5 rounded-2xl border border-indigo-100">
+          <div>
+            <label class="block text-xs font-bold text-indigo-950 mb-1">Original Price (₹)</label>
+            <input id="post-orig-price" type="number" min="50" value="500" oninput="updateResalePrice()" class="w-full rounded-xl border border-indigo-200 bg-white px-3 py-1.5 text-sm font-semibold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-indigo-950 mb-1">
+              <span>Fair Discount (5%–10% Anti-Scalp Lock)</span>
+              <span id="discount-label" class="text-rose-600">8% OFF</span>
+            </div>
+            <input id="post-discount" type="range" min="5" max="10" value="8" oninput="updateResalePrice()" class="w-full accent-indigo-600" />
+          </div>
+          <div class="flex items-center justify-between pt-1 border-t border-indigo-200/70">
+            <span class="text-xs font-semibold text-slate-600">Final Buyer Price:</span>
+            <span id="final-price-preview" class="font-display text-lg font-bold text-emerald-600">₹460</span>
+          </div>
+        </div>
+
+        <div id="invite-spots-field" class="hidden">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Open Friend Spots</label>
+          <input id="post-spots" type="number" min="1" max="15" value="3" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-rose-500 text-white font-bold text-sm shadow-md hover:opacity-95 transition cursor-pointer">
+          Publish Live ⚡
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ticket QR Pass Modal -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-indigo-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-dashed border-indigo-300">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold mb-2">Escrow Verified Pass ✅</span>
+      <h3 id="qr-title" class="font-display text-xl font-bold text-indigo-950">Ticket Title</h3>
+      <p id="qr-subtitle" class="text-xs text-slate-500 mt-1">Instant transfer unlocked</p>
+
+      <div class="my-5 mx-auto w-40 h-40 rounded-2xl bg-indigo-50 border-2 border-indigo-200 flex flex-col items-center justify-center p-3">
+        <svg class="w-24 h-24 text-indigo-900" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm8-2h6v6h-6V3zm2 2v2h2V5h-2zM3 13h6v6H3v-6zm2 2v2h2v-2H5zm13-2h3v2h-3v-2zm-3 2h2v3h-2v-3zm3 3h3v3h-3v-3zm-5-5h2v2h-2v-2zm2 5h2v3h-2v-3z"/>
+        </svg>
+        <span class="text-[10px] font-bold tracking-widest text-indigo-600 mt-1">SMOOTH-PASS-99</span>
+      </div>
+
+      <button onclick="document.getElementById('qr-modal').classList.add('hidden')" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 cursor-pointer">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let currentHub = 'tickets';
+    let currentCategory = 'All';
+    let postType = 'ticket';
+
+    const ticketListings = [
+      {
+        id: 1,
+        category: 'Cinema',
+        emoji: '🎬',
+        title: 'Interstellar IMAX Re-Release (2 Tickets)',
+        meta: 'Tonight • 7:45 PM • PVR IMAX',
+        origPrice: 900,
+        discount: 10,
+        seller: 'Harsh A.'
+      },
+      {
+        id: 2,
+        category: 'Train',
+        emoji: '🚆',
+        title: 'Vande Bharat Express Chair Car (Bhopal → Indore)',
+        meta: 'Tomorrow • 6:15 AM • Coach C4',
+        origPrice: 1100,
+        discount: 8,
+        seller: 'Yusuf A.'
+      },
+      {
+        id: 3,
+        category: 'Club',
+        emoji: '🪩',
+        title: 'Saturday Neon Bollywood Night Couple Entry',
+        meta: 'Sat • 9:30 PM • SkyLounge Club',
+        origPrice: 1500,
+        discount: 10,
+        seller: 'Himanshu S.'
+      },
+      {
+        id: 4,
+        category: 'Cinema',
+        emoji: '🍿',
+        title: 'Gold Class Recliner Ticket + Popcorn Combo',
+        meta: 'Sun • 4:00 PM • Cinepolis',
+        origPrice: 650,
+        discount: 6,
+        seller: 'Pragya R.'
+      },
+      {
+        id: 5,
+        category: 'Train',
+        emoji: '🎒',
+        title: '3AC Sleeper Berth — Shatabdi Overnight',
+        meta: 'Fri • 10:30 PM • Confirmed Seat',
+        origPrice: 1400,
+        discount: 7,
+        seller: 'Rohan K.'
+      },
+      {
+        id: 6,
+        category: 'Club',
+        emoji: '🥂',
+        title: 'Indie Live Concert VIP Fan-Pit Pass',
+        meta: 'Sun • 6:30 PM • Open Arena',
+        origPrice: 2000,
+        discount: 9,
+        seller: 'Ananya M.'
+      }
+    ];
+
+    const inviteListings = [
+      {
+        id: 101,
+        category: 'Party',
+        emoji: '🥳',
+        title: 'House Party & Board Games Night',
+        meta: 'Tonight • 8:30 PM • Snacks & Music Included',
+        spots: 4,
+        host: 'Team Smooth'
+      },
+      {
+        id: 102,
+        category: 'Birthday',
+        emoji: '🎂',
+        title: 'Midnight Cake Cut & Cafe Hopping',
+        meta: 'Tomorrow • 11:15 PM • Open Guestlist',
+        spots: 5,
+        host: 'Pragya R.'
+      },
+      {
+        id: 103,
+        category: 'Trip',
+        emoji: '🚗',
+        title: 'Sunrise Waterfall & Hills Road Trip',
+        meta: 'Sunday • 5:30 AM • Split Fuel & Breakfast',
+        spots: 2,
+        host: 'Harsh A.'
+      },
+      {
+        id: 104,
+        category: 'Hangout',
+        emoji: '✌️',
+        title: 'Lakeside Coffee & Jamming Session',
+        meta: 'Today • 5:30 PM • Bring Good Vibes',
+        spots: 6,
+        host: 'Himanshu S.'
+      },
+      {
+        id: 105,
+        category: 'Trip',
+        emoji: '🏕️',
+        title: 'Weekend Camping & Bonfire Squad',
+        meta: 'Sat–Sun • Tents & Food Arranged',
+        spots: 3,
+        host: 'Yusuf A.'
+      },
+      {
+        id: 106,
+        category: 'Party',
+        emoji: '🎶',
+        title: 'Retro Vinyl & Rooftop Mocktail Night',
+        meta: 'Friday • 8:00 PM • Verified Locals Only',
+        spots: 3,
+        host: 'Kabir S.'
+      }
+    ];
+
+    function switchHub(hub) {
+      currentHub = hub;
+      currentCategory = 'All';
+
+      const tabTickets = document.getElementById('tab-tickets');
+      const tabInvites = document.getElementById('tab-invites');
+
+      if (hub === 'tickets') {
+        tabTickets.className = 'px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow transition cursor-pointer';
+        tabInvites.className = 'px-5 py-2.5 rounded-xl text-sm font-bold text-indigo-900 hover:text-indigo-600 transition cursor-pointer';
+      } else {
+        tabInvites.className = 'px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-500 text-white shadow transition cursor-pointer';
+        tabTickets.className = 'px-5 py-2.5 rounded-xl text-sm font-bold text-indigo-900 hover:text-indigo-600 transition cursor-pointer';
+      }
+
+      renderCategories();
+      renderCards();
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('category-pills');
+      const cats = currentHub === 'tickets'
+        ? ['All', 'Cinema', 'Train', 'Club']
+        : ['All', 'Party', 'Birthday', 'Trip', 'Hangout'];
+
+      container.innerHTML = cats.map(cat => {
+        const active = cat === currentCategory;
+        const activeStyle = currentHub === 'tickets'
+          ? 'bg-indigo-600 text-white border-indigo-600'
+          : 'bg-rose-500 text-white border-rose-500';
+        const idleStyle = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        return `<button onclick="setCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${active ? activeStyle : idleStyle}">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cards-grid');
+
+      if (currentHub === 'tickets') {
+        const filtered = currentCategory === 'All'
+          ? ticketListings
+          : ticketListings.filter(t => t.category === currentCategory);
+
+        grid.innerHTML = filtered.map(item => {
+          const finalPrice = Math.round(item.origPrice * (1 - item.discount / 100));
+          return `
+            <div class="ticket-stub p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">${item.emoji} ${item.category}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">${item.discount}% LESS</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-indigo-950 leading-snug">${item.title}</h3>
+                <p class="text-xs text-slate-500 mt-1">${item.meta}</p>
+                <p class="text-[11px] font-semibold text-indigo-500 mt-2">Seller: ${item.seller} ✓</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-dashed border-slate-200 flex items-center justify-between">
+                <div>
+                  <span class="text-xs line-through text-slate-400">₹${item.origPrice}</span>
+                  <span class="font-display text-xl font-bold text-indigo-700 ml-1.5">₹${finalPrice}</span>
+                </div>
+                <button onclick="openTicketModal('${item.title.replace(/'/g, "\\'")}', '₹${finalPrice}', '${item.discount}% OFF')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">
+                  Grab Pass ⚡
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const filtered = currentCategory === 'All'
+          ? inviteListings
+          : inviteListings.filter(i => i.category === currentCategory);
+
+        grid.innerHTML = filtered.map(item => `
+          <div class="ticket-stub p-5 flex flex-col justify-between border-rose-200">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">${item.emoji} ${item.category}</span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">+${item.spots} spots left</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-indigo-950 leading-snug">${item.title}</h3>
+              <p class="text-xs text-slate-500 mt-1">${item.meta}</p>
+              <p class="text-[11px] font-semibold text-rose-500 mt-2">Host: ${item.host} ✓</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-dashed border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Open Random Invite</span>
+              <button onclick="joinInvite(${item.id})" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition cursor-pointer">
+                Join Squad 👋
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function joinInvite(id) {
+      const invite = inviteListings.find(i => i.id === id);
+      if (invite && invite.spots > 0) {
+        invite.spots -= 1;
+        renderCards();
+        openTicketModal(invite.title, 'Spot Reserved', 'Squad Invite Confirmed 🙌');
+      }
+    }
+
+    function openTicketModal(title, price, badge) {
+      document.getElementById('qr-title').textContent = title;
+      document.getElementById('qr-subtitle').textContent = `${badge} • ${price}`;
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+
+    function openPostModal() {
+      document.getElementById('post-modal').classList.remove('hidden');
+      updateResalePrice();
+    }
+
+    function closePostModal() {
+      document.getElementById('post-modal').classList.add('hidden');
+    }
+
+    function setPostType(type) {
+      postType = type;
+      const btnTicket = document.getElementById('post-type-ticket');
+      const btnInvite = document.getElementById('post-type-invite');
+      const catSelect = document.getElementById('post-category');
+      const priceFields = document.getElementById('ticket-price-fields');
+      const spotsField = document.getElementById('invite-spots-field');
+
+      if (type === 'ticket') {
+        btnTicket.className = 'flex-1 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer';
+        btnInvite.className = 'flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer';
+        priceFields.classList.remove('hidden');
+        spotsField.classList.add('hidden');
+        catSelect.innerHTML = `
+          <option value="Cinema">🎬 Cinema Hall Ticket</option>
+          <option value="Train">🚆 Train & Travel Pass</option>
+          <option value="Club">🪩 Club & Event Entry</option>
+        `;
+      } else {
+        btnInvite.className = 'flex-1 py-2 rounded-xl bg-rose-500 text-white text-xs font-bold cursor-pointer';
+        btnTicket.className = 'flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer';
+        priceFields.classList.add('hidden');
+        spotsField.classList.remove('hidden');
+        catSelect.innerHTML = `
+          <option value="Party">🥳 House / Club Party</option>
+          <option value="Birthday">🎂 Birthday Celebration</option>
+          <option value="Trip">🚗 Weekend Road Trip</option>
+          <option value="Hangout">✌️ Open Hangout</option>
+        `;
+      }
+    }
+
+    function updateResalePrice() {
+      const orig = parseFloat(document.getElementById('post-orig-price').value) || 0;
+      const disc = parseInt(document.getElementById('post-discount').value, 10) || 5;
+      const finalVal = Math.round(orig * (1 - disc / 100));
+      document.getElementById('discount-label').textContent = `${disc}% OFF`;
+      document.getElementById('final-price-preview').textContent = `₹${finalVal}`;
+    }
+
+    function handlePostSubmit(e) {
+      e.preventDefault();
+      const category = document.getElementById('post-category').value;
+      const title = document.getElementById('post-title').value.trim();
+      const meta = document.getElementById('post-meta').value.trim();
+
+      const emojiMap = {
+        Cinema: '🎬',
+        Train: '🚆',
+        Club: '🪩',
+        Party: '🥳',
+        Birthday: '🎂',
+        Trip: '🚗',
+        Hangout: '✌️'
+      };
+
+      if (postType === 'ticket') {
+        const origPrice = parseFloat(document.getElementById('post-orig-price').value) || 500;
+        const discount = parseInt(document.getElementById('post-discount').value, 10) || 8;
+        ticketListings.unshift({
+          id: Date.now(),
+          category,
+          emoji: emojiMap[category] || '🎟️',
+          title,
+          meta,
+          origPrice,
+          discount,
+          seller: 'You (Team Smooth)'
+        });
+        switchHub('tickets');
+      } else {
+        const spots = parseInt(document.getElementById('post-spots').value, 10) || 3;
+        inviteListings.unshift({
+          id: Date.now(),
+          category,
+          emoji: emojiMap[category] || '🥳',
+          title,
+          meta,
+          spots,
+          host: 'You (Team Smooth)'
+        });
+        switchHub('invites');
+      }
+
+      e.target.reset();
+      closePostModal();
+      document.getElementById('marketplace').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    renderCategories();
+    renderCards();
+  </script>
+</body>
+</html>

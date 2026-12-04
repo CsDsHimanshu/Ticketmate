@@ -1,0 +1,21 @@
+*{
+    margin: 0;
+    box-sizing: border-box;
+    padding: 0;
+}
+
+html{
+    font-size: 62.5%;
+    /* 1rem = 10px */
+}
+
+nav{
+ display:flex;
+ justify-content: space-around;   
+}
+
+.link-div{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
